@@ -2,7 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getSpeedForLevel } from "../lib/config";
-import { InternalGame, initGame, moveLeft, moveRight, resetGame, rotateCurrent, tick } from "../lib/gameEngine";
+import {
+  InternalGame,
+  initGame,
+  moveLeft,
+  moveRight,
+  resetGame,
+  rotateCurrent,
+  softDrop,
+  tick,
+} from "../lib/gameEngine";
 import { PublicGameView } from "../lib/gameState";
 
 export function useTetrisGame(): {
@@ -11,6 +20,7 @@ export function useTetrisGame(): {
     moveLeft: () => void;
     moveRight: () => void;
     rotate: () => void;
+    drop: () => void;
     reset: () => void;
   };
 } {
@@ -28,6 +38,7 @@ export function useTetrisGame(): {
   const handleMoveLeft = useCallback(() => setGame((g) => moveLeft(g)), []);
   const handleMoveRight = useCallback(() => setGame((g) => moveRight(g)), []);
   const handleRotate = useCallback(() => setGame((g) => rotateCurrent(g)), []);
+  const handleDrop = useCallback(() => setGame((g) => softDrop(g)), []);
   const handleReset = useCallback(() => setGame(() => resetGame()), []);
 
   const actions = useMemo(
@@ -35,9 +46,10 @@ export function useTetrisGame(): {
       moveLeft: handleMoveLeft,
       moveRight: handleMoveRight,
       rotate: handleRotate,
+      drop: handleDrop,
       reset: handleReset,
     }),
-    [handleMoveLeft, handleMoveRight, handleRotate, handleReset],
+    [handleMoveLeft, handleMoveRight, handleRotate, handleDrop, handleReset],
   );
 
   return {

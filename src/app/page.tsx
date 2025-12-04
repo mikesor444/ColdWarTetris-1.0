@@ -32,7 +32,7 @@ export default function Home() {
           <div className="footer-row">
             <NextPiecePreview nextPiece={gameView.nextPiece} />
             <div className="text-right text-xs text-slate-300 leading-relaxed flex-1">
-              <div>Arrow keys: move</div>
+              <div>Arrow keys: move (Down = faster drop)</div>
               <div>Space: rotate</div>
               <div className="text-slate-400">Clears raise speed every 10 lines.</div>
             </div>

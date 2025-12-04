@@ -6,6 +6,7 @@ type Actions = {
   moveLeft: () => void;
   moveRight: () => void;
   rotate: () => void;
+  drop: () => void;
 };
 
 export function useKeyboardControls(actions: Actions): void {
@@ -20,6 +21,9 @@ export function useKeyboardControls(actions: Actions): void {
       } else if (event.code === "Space" || event.key === " ") {
         event.preventDefault();
         actions.rotate();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        actions.drop();
       }
     };
 

@@ -71,3 +71,8 @@ export function rotateCurrent(game: InternalGame): InternalGame {
   if (!canMove(game.currentPiece, game.board, 0, 0, 1)) return game;
   return { ...game, currentPiece: rotated };
 }
+
+// Soft drop: reuse tick logic to move down once (or lock if blocked).
+export function softDrop(game: InternalGame): InternalGame {
+  return tick(game);
+}
